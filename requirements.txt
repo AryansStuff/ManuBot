@@ -1,0 +1,2 @@
+slack-bolt>=1.18.0
+qrcode[pil]>=7.4.2
