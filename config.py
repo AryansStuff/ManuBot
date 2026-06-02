@@ -19,7 +19,7 @@ and "Copy member ID".
 PREFIX = "!"
 
 ADMINS = {
-    "U02F33BSBRS", #Aryan Sinha
+    "U02F33BSBRS", #My Slack ID.
 }
 
 DESIGNERS = set()

@@ -1,0 +1,823 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "io",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "io",
+        "description": "io",
+        "detail": "io",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "logging",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "logging",
+        "description": "logging",
+        "detail": "logging",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "qrcode",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "qrcode",
+        "description": "qrcode",
+        "detail": "qrcode",
+        "documentation": {}
+    },
+    {
+        "label": "App",
+        "importPath": "slack_bolt",
+        "description": "slack_bolt",
+        "isExtraImport": true,
+        "detail": "slack_bolt",
+        "documentation": {}
+    },
+    {
+        "label": "SocketModeHandler",
+        "importPath": "slack_bolt.adapter.socket_mode",
+        "description": "slack_bolt.adapter.socket_mode",
+        "isExtraImport": true,
+        "detail": "slack_bolt.adapter.socket_mode",
+        "documentation": {}
+    },
+    {
+        "label": "config",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "config",
+        "description": "config",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "db",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "db",
+        "description": "db",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "inventory",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "inventory",
+        "description": "inventory",
+        "detail": "inventory",
+        "documentation": {}
+    },
+    {
+        "label": "codes",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "codes",
+        "description": "codes",
+        "detail": "codes",
+        "documentation": {}
+    },
+    {
+        "label": "roles",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "roles",
+        "description": "roles",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "secrets",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "secrets",
+        "description": "secrets",
+        "detail": "secrets",
+        "documentation": {}
+    },
+    {
+        "label": "sqlite3",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sqlite3",
+        "description": "sqlite3",
+        "detail": "sqlite3",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "contextmanager",
+        "importPath": "contextlib",
+        "description": "contextlib",
+        "isExtraImport": true,
+        "detail": "contextlib",
+        "documentation": {}
+    },
+    {
+        "label": "contextmanager",
+        "importPath": "contextlib",
+        "description": "contextlib",
+        "isExtraImport": true,
+        "detail": "contextlib",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "math",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "math",
+        "description": "math",
+        "detail": "math",
+        "documentation": {}
+    },
+    {
+        "label": "is_designer",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def is_designer(user_id: str) -> bool:\n    return roles.is_designer(user_id) or roles.is_admin(user_id)\ndef is_manufacturer(user_id: str) -> bool:\n    return roles.is_manufacturer(user_id) or roles.is_admin(user_id)\ndef is_admin(user_id: str) -> bool:\n    return roles.is_admin(user_id)\ndef normalize_material(name: str) -> str:\n    \"\"\"Lowercase, collapse internal whitespace to single underscore.\n    'Aluminum 2x1' and 'aluminum_2x1' both -> 'aluminum_2x1'.\"\"\"\n    return \"_\".join(name.lower().split())",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "is_manufacturer",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def is_manufacturer(user_id: str) -> bool:\n    return roles.is_manufacturer(user_id) or roles.is_admin(user_id)\ndef is_admin(user_id: str) -> bool:\n    return roles.is_admin(user_id)\ndef normalize_material(name: str) -> str:\n    \"\"\"Lowercase, collapse internal whitespace to single underscore.\n    'Aluminum 2x1' and 'aluminum_2x1' both -> 'aluminum_2x1'.\"\"\"\n    return \"_\".join(name.lower().split())\n_MENTION_RE = re.compile(r\"^<@([UW][A-Z0-9]+)(\\|[^>]*)?>$\")\ndef parse_user_mention(token: str):",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "is_admin",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def is_admin(user_id: str) -> bool:\n    return roles.is_admin(user_id)\ndef normalize_material(name: str) -> str:\n    \"\"\"Lowercase, collapse internal whitespace to single underscore.\n    'Aluminum 2x1' and 'aluminum_2x1' both -> 'aluminum_2x1'.\"\"\"\n    return \"_\".join(name.lower().split())\n_MENTION_RE = re.compile(r\"^<@([UW][A-Z0-9]+)(\\|[^>]*)?>$\")\ndef parse_user_mention(token: str):\n    \"\"\"Accept either a Slack mention `<@U07ABC123>` or a raw ID `U07ABC123`.\n    Returns the user ID, or None if it doesn't look like either.\"\"\"",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "normalize_material",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def normalize_material(name: str) -> str:\n    \"\"\"Lowercase, collapse internal whitespace to single underscore.\n    'Aluminum 2x1' and 'aluminum_2x1' both -> 'aluminum_2x1'.\"\"\"\n    return \"_\".join(name.lower().split())\n_MENTION_RE = re.compile(r\"^<@([UW][A-Z0-9]+)(\\|[^>]*)?>$\")\ndef parse_user_mention(token: str):\n    \"\"\"Accept either a Slack mention `<@U07ABC123>` or a raw ID `U07ABC123`.\n    Returns the user ID, or None if it doesn't look like either.\"\"\"\n    m = _MENTION_RE.match(token.strip())\n    if m:",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "parse_user_mention",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def parse_user_mention(token: str):\n    \"\"\"Accept either a Slack mention `<@U07ABC123>` or a raw ID `U07ABC123`.\n    Returns the user ID, or None if it doesn't look like either.\"\"\"\n    m = _MENTION_RE.match(token.strip())\n    if m:\n        return m.group(1)\n    t = token.strip()\n    if re.fullmatch(r\"[UW][A-Z0-9]{6,}\", t):\n        return t\n    return None",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "parse_yn",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def parse_yn(token: str) -> bool:\n    \"\"\"Parse y/n/yes/no/true/false into a bool. Raises ValueError on garbage.\"\"\"\n    t = token.strip().lower()\n    if t in (\"y\", \"yes\", \"true\", \"t\", \"1\"):\n        return True\n    if t in (\"n\", \"no\", \"false\", \"f\", \"0\"):\n        return False\n    raise ValueError(f\"expected y/n, got {token!r}\")\ndef parse_number(token: str, name: str) -> float:\n    try:",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "parse_number",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def parse_number(token: str, name: str) -> float:\n    try:\n        return float(token)\n    except ValueError:\n        raise ValueError(f\"{name} must be a number, got {token!r}\")\ndef parse_int(token: str, name: str) -> int:\n    try:\n        v = int(token)\n        if v <= 0:\n            raise ValueError",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "parse_int",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def parse_int(token: str, name: str) -> int:\n    try:\n        v = int(token)\n        if v <= 0:\n            raise ValueError\n        return v\n    except ValueError:\n        raise ValueError(f\"{name} must be a positive integer, got {token!r}\")\ndef dm(client, user_id: str, text: str = \"\", **kwargs):\n    \"\"\"Open a DM channel with a user and post a message.\"\"\"",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "dm",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def dm(client, user_id: str, text: str = \"\", **kwargs):\n    \"\"\"Open a DM channel with a user and post a message.\"\"\"\n    resp = client.conversations_open(users=user_id)\n    channel = resp[\"channel\"][\"id\"]\n    return client.chat_postMessage(channel=channel, text=text, **kwargs)\ndef dm_with_qr(client, user_id: str, code: str, caption: str):\n    \"\"\"DM a user a caption and an attached QR-code PNG for `code`.\"\"\"\n    png_bytes = make_qr_png(code)\n    resp = client.conversations_open(users=user_id)\n    channel = resp[\"channel\"][\"id\"]",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "dm_with_qr",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def dm_with_qr(client, user_id: str, code: str, caption: str):\n    \"\"\"DM a user a caption and an attached QR-code PNG for `code`.\"\"\"\n    png_bytes = make_qr_png(code)\n    resp = client.conversations_open(users=user_id)\n    channel = resp[\"channel\"][\"id\"]\n    client.files_upload_v2(\n        channel=channel,\n        filename=f\"{code}.png\",\n        title=f\"QR for {code}\",\n        initial_comment=caption,",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "make_qr_png",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def make_qr_png(value: str) -> bytes:\n    img = qrcode.make(value)\n    buf = io.BytesIO()\n    img.save(buf, format=\"PNG\")\n    return buf.getvalue()\ndef material_location(material: str) -> str:\n    return config.MATERIAL_LOCATIONS.get(\n        normalize_material(material), config.DEFAULT_LOCATION\n    )\ndef err(say, msg: str, usage: str = \"\"):",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "material_location",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def material_location(material: str) -> str:\n    return config.MATERIAL_LOCATIONS.get(\n        normalize_material(material), config.DEFAULT_LOCATION\n    )\ndef err(say, msg: str, usage: str = \"\"):\n    text = f\":warning: {msg}\"\n    if usage:\n        text += f\"\\n*Usage:* `{usage}`\"\n    say(text)\n@app.message(re.compile(rf\"^{re.escape(PREFIX)}\\s*(\\S+)(.*)$\", re.DOTALL))",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "err",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def err(say, msg: str, usage: str = \"\"):\n    text = f\":warning: {msg}\"\n    if usage:\n        text += f\"\\n*Usage:* `{usage}`\"\n    say(text)\n@app.message(re.compile(rf\"^{re.escape(PREFIX)}\\s*(\\S+)(.*)$\", re.DOTALL))\ndef on_prefixed(message, say, client, context):\n    if message.get(\"subtype\") in (\"bot_message\", \"message_changed\", \"message_deleted\"):\n        return\n    if message.get(\"bot_id\"):",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "on_prefixed",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def on_prefixed(message, say, client, context):\n    if message.get(\"subtype\") in (\"bot_message\", \"message_changed\", \"message_deleted\"):\n        return\n    if message.get(\"bot_id\"):\n        return\n    user_id = message[\"user\"]\n    match = context[\"matches\"]\n    cmd = match[0].lower()\n    rest = match[1].strip()\n    handlers = {",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_add",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_add(user_id, args, message, say, client):\n    \"\"\"\n    !add <material...> <length> <y/n>          -> add 1 piece\n    !add <qty> <material...> <length> <y/n>    -> bulk add `qty` pieces\n    Material name can be multiple words (e.g. \"aluminum 2x1\") — they\n    get joined with underscores internally.\n    Examples:\n        !add aluminum 96 y\n        !add aluminum 2x1 96 y\n        !add 30 aluminum 2x1 96 y",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_undo",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_undo(user_id, args, message, say, client):\n    codes_to_remove = db.pop_last_add(user_id)\n    if not codes_to_remove:\n        return err(say, \"nothing to undo (no recent add found for you).\")\n    blocked = db.find_used_codes(codes_to_remove)\n    if blocked:\n        db.record_last_add(user_id, codes_to_remove)\n        return err(\n            say,\n            f\"can't undo — these pieces are already reserved/used: \"",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_request",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_request(user_id, args, message, say, client):\n    \"\"\"\n    !request <length_per_part> <factory_edge y/n> <quantity> <material...>\n    Attach a part drawing as an image to the same Slack message.\n    Material can be multi-word (e.g. \"aluminum 2x1\").\n    \"\"\"\n    usage = (f\"{PREFIX}request <length_per_part> <factory_edge y/n> <quantity> \"\n             f\"<material...>  (attach a part drawing)\")\n    if not is_designer(user_id):\n        return err(say, \"only designers may submit requests.\")",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "dm_with_request_artifacts",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def dm_with_request_artifacts(client, user_id, req_code, text, drawing_file):\n    \"\"\"DM the manufacturer the request text + a QR code for the request.\n    Returns the chat.postMessage response (so we can capture ts).\"\"\"\n    resp = client.conversations_open(users=user_id)\n    channel = resp[\"channel\"][\"id\"]\n    main = client.chat_postMessage(channel=channel, text=text)\n    png = make_qr_png(req_code)\n    client.files_upload_v2(\n        channel=channel,\n        filename=f\"{req_code}.png\",",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_finish",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_finish(user_id, args, message, say, client):\n    \"\"\"\n    !finish <request_code> <cubby>\n    \"\"\"\n    usage = f\"{PREFIX}finish <request_code> <cubby>\"\n    tokens = args.split()\n    if len(tokens) != 2:\n        return err(say, \"wrong number of arguments.\", usage)\n    req_code, cubby = tokens\n    req = db.get_request(req_code)",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "on_reaction",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def on_reaction(event, client):\n    if event.get(\"reaction\") not in (\"white_check_mark\", \"heavy_check_mark\", \"ballot_box_with_check\"):\n        return\n    item = event.get(\"item\", {})\n    if item.get(\"type\") != \"message\":\n        return\n    ch, ts = item.get(\"channel\"), item.get(\"ts\")\n    if not ch or not ts:\n        return\n    req_code = db.find_request_by_dm(ch, ts)",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_cancel",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_cancel(user_id, args, message, say, client):\n    usage = f\"{PREFIX}cancel <request_code>\"\n    tokens = args.split()\n    if len(tokens) != 1:\n        return err(say, \"wrong number of arguments.\", usage)\n    req_code = tokens[0]\n    req = db.get_request(req_code)\n    if req is None:\n        return err(say, f\"no such request `{req_code}`.\")\n    if not (user_id == req[\"designer\"] or is_admin(user_id)):",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_edit",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_edit(user_id, args, message, say, client):\n    \"\"\"\n    !edit <request_code> field=value [field=value ...]\n    Editable fields: length, factory_edge, quantity\n    \"\"\"\n    usage = f\"{PREFIX}edit <request_code> length=<n> factory_edge=<y/n> quantity=<n>\"\n    tokens = args.split()\n    if len(tokens) < 2:\n        return err(say, \"need a request code and at least one field=value.\", usage)\n    req_code = tokens[0]",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_inventory",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_inventory(user_id, args, message, say, client):\n    tokens = args.split()\n    material_filter = normalize_material(\" \".join(tokens)) if tokens else None\n    rows = db.list_stock(material_filter)\n    if not rows:\n        return say(\"inventory is empty.\")\n    lines = [\n        f\"• `{r['code']}` — {r['material']} {r['length']}\\\" \"\n        f\"(fe={r['factory_edge']}) — \"\n        f\"{'_reserved_' if r['reserved_for'] else 'available'}\"",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_requests",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_requests(user_id, args, message, say, client):\n    rows = db.list_open_requests()\n    if not rows:\n        return say(\"no open requests.\")\n    lines = [\n        f\"• `{r['code']}` — {r['quantity']} × {r['material']} \"\n        f\"({r['length_per_part']}\\\", fe={r['needs_factory_edge']}) \"\n        f\"— designer <@{r['designer']}>\"\n        for r in rows\n    ]",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_role",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_role(user_id, args, message, say, client):\n    \"\"\"\n    Admin-only role management.\n    !role add @user designer        # promote\n    !role remove @user manufacturer # demote\n    !role list                      # show current roles\n    \"\"\"\n    usage = (\n        f\"{PREFIX}role add @user <designer|manufacturer|admin>\\n\"\n        f\"{PREFIX}role remove @user <designer|manufacturer|admin>\\n\"",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "cmd_help",
+        "kind": 2,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "def cmd_help(user_id, args, message, say, client):\n    text = (\n        f\"*Robotics shop bot — commands* (prefix `{PREFIX}`)\\n\"\n        f\"`{PREFIX}add [qty] <material...> <length> <y/n>` — add stock \"\n        f\"(material can be multi-word: `aluminum 2x1`)\\n\"\n        f\"`{PREFIX}request <len/part> <y/n> <qty> <material...>` — request parts (attach drawing)\\n\"\n        f\"`{PREFIX}finish <req_code> <cubby>` — mark a request done\\n\"\n        f\"`{PREFIX}edit <req_code> length=.. factory_edge=.. quantity=..` — designer edit\\n\"\n        f\"`{PREFIX}cancel <req_code>` — cancel an open request\\n\"\n        f\"`{PREFIX}undo` — undo your most recent add (if nothing's been used)\\n\"",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "log",
+        "kind": 5,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "log = logging.getLogger(\"robotics-bot\")\napp = App(token=os.environ[\"SLACK_BOT_TOKEN\"])\nPREFIX = config.PREFIX\ndef is_designer(user_id: str) -> bool:\n    return roles.is_designer(user_id) or roles.is_admin(user_id)\ndef is_manufacturer(user_id: str) -> bool:\n    return roles.is_manufacturer(user_id) or roles.is_admin(user_id)\ndef is_admin(user_id: str) -> bool:\n    return roles.is_admin(user_id)\ndef normalize_material(name: str) -> str:",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "app = App(token=os.environ[\"SLACK_BOT_TOKEN\"])\nPREFIX = config.PREFIX\ndef is_designer(user_id: str) -> bool:\n    return roles.is_designer(user_id) or roles.is_admin(user_id)\ndef is_manufacturer(user_id: str) -> bool:\n    return roles.is_manufacturer(user_id) or roles.is_admin(user_id)\ndef is_admin(user_id: str) -> bool:\n    return roles.is_admin(user_id)\ndef normalize_material(name: str) -> str:\n    \"\"\"Lowercase, collapse internal whitespace to single underscore.",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "PREFIX",
+        "kind": 5,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "PREFIX = config.PREFIX\ndef is_designer(user_id: str) -> bool:\n    return roles.is_designer(user_id) or roles.is_admin(user_id)\ndef is_manufacturer(user_id: str) -> bool:\n    return roles.is_manufacturer(user_id) or roles.is_admin(user_id)\ndef is_admin(user_id: str) -> bool:\n    return roles.is_admin(user_id)\ndef normalize_material(name: str) -> str:\n    \"\"\"Lowercase, collapse internal whitespace to single underscore.\n    'Aluminum 2x1' and 'aluminum_2x1' both -> 'aluminum_2x1'.\"\"\"",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "_MENTION_RE",
+        "kind": 5,
+        "importPath": "bot",
+        "description": "bot",
+        "peekOfCode": "_MENTION_RE = re.compile(r\"^<@([UW][A-Z0-9]+)(\\|[^>]*)?>$\")\ndef parse_user_mention(token: str):\n    \"\"\"Accept either a Slack mention `<@U07ABC123>` or a raw ID `U07ABC123`.\n    Returns the user ID, or None if it doesn't look like either.\"\"\"\n    m = _MENTION_RE.match(token.strip())\n    if m:\n        return m.group(1)\n    t = token.strip()\n    if re.fullmatch(r\"[UW][A-Z0-9]{6,}\", t):\n        return t",
+        "detail": "bot",
+        "documentation": {}
+    },
+    {
+        "label": "new_stock_code",
+        "kind": 2,
+        "importPath": "codes",
+        "description": "codes",
+        "peekOfCode": "def new_stock_code(material: str) -> str:\n    return f\"{_material_prefix(material)}-{_date()}-{_suffix()}\"\ndef new_request_code() -> str:\n    return f\"REQ-{_date()}-{_suffix()}\"",
+        "detail": "codes",
+        "documentation": {}
+    },
+    {
+        "label": "new_request_code",
+        "kind": 2,
+        "importPath": "codes",
+        "description": "codes",
+        "peekOfCode": "def new_request_code() -> str:\n    return f\"REQ-{_date()}-{_suffix()}\"",
+        "detail": "codes",
+        "documentation": {}
+    },
+    {
+        "label": "PREFIX",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "PREFIX = \"!\"\nADMINS = {\n    \"U02F33BSBRS\", #My Slack ID.\n}\nDESIGNERS = set()\nMANUFACTURERS = set()\nKNOWN_MATERIALS = {\n    \"aluminum\",\n    \"aluminum_2x1\",\n    \"aluminum_1x1\",",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "ADMINS",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "ADMINS = {\n    \"U02F33BSBRS\", #My Slack ID.\n}\nDESIGNERS = set()\nMANUFACTURERS = set()\nKNOWN_MATERIALS = {\n    \"aluminum\",\n    \"aluminum_2x1\",\n    \"aluminum_1x1\",\n    \"steel\",",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "DESIGNERS",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "DESIGNERS = set()\nMANUFACTURERS = set()\nKNOWN_MATERIALS = {\n    \"aluminum\",\n    \"aluminum_2x1\",\n    \"aluminum_1x1\",\n    \"steel\",\n    \"polycarbonate\",\n    \"delrin\",\n    \"wood\",",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "MANUFACTURERS",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "MANUFACTURERS = set()\nKNOWN_MATERIALS = {\n    \"aluminum\",\n    \"aluminum_2x1\",\n    \"aluminum_1x1\",\n    \"steel\",\n    \"polycarbonate\",\n    \"delrin\",\n    \"wood\",\n}",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "KNOWN_MATERIALS",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "KNOWN_MATERIALS = {\n    \"aluminum\",\n    \"aluminum_2x1\",\n    \"aluminum_1x1\",\n    \"steel\",\n    \"polycarbonate\",\n    \"delrin\",\n    \"wood\",\n}\nMATERIAL_LOCATIONS = {",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "MATERIAL_LOCATIONS",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "MATERIAL_LOCATIONS = {\n    \"aluminum\": \"Front rack, long stock\",\n    \"aluminum_2x1\": \"Back shelf\",\n    \"aluminum_1x1\": \"Back shelf, bin 2\",\n    \"steel\": \"Rack B\",\n    \"polycarbonate\": \"Sheet shelf, top\",\n    \"delrin\": \"Plastics bin\",\n    \"wood\": \"Lumber rack\",\n}\nDEFAULT_LOCATION = \"General stock area — please label!\"",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_LOCATION",
+        "kind": 5,
+        "importPath": "config",
+        "description": "config",
+        "peekOfCode": "DEFAULT_LOCATION = \"General stock area — please label!\"",
+        "detail": "config",
+        "documentation": {}
+    },
+    {
+        "label": "init",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def init():\n    with _conn() as c:\n        c.executescript(SCHEMA)\n@contextmanager\ndef _conn():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    conn.execute(\"PRAGMA foreign_keys = ON\")\n    try:\n        yield conn",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "add_stock",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def add_stock(code, material, length, factory_edge, added_by):\n    with _conn() as c:\n        c.execute(\n            \"INSERT INTO stock(code, material, length, factory_edge, added_by) \"\n            \"VALUES (?, ?, ?, ?, ?)\",\n            (code, material, length, int(factory_edge), added_by),\n        )\ndef delete_stock(codes):\n    if not codes:\n        return",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "delete_stock",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def delete_stock(codes):\n    if not codes:\n        return\n    with _conn() as c:\n        c.executemany(\"DELETE FROM stock WHERE code = ?\", [(x,) for x in codes])\ndef find_used_codes(codes):\n    \"\"\"Return any of `codes` that are reserved or consumed (so not undoable).\"\"\"\n    if not codes:\n        return []\n    qs = \",\".join(\"?\" * len(codes))",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "find_used_codes",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def find_used_codes(codes):\n    \"\"\"Return any of `codes` that are reserved or consumed (so not undoable).\"\"\"\n    if not codes:\n        return []\n    qs = \",\".join(\"?\" * len(codes))\n    with _conn() as c:\n        rows = c.execute(\n            f\"SELECT code FROM stock WHERE code IN ({qs}) \"\n            f\"AND (reserved_for IS NOT NULL OR consumed = 1)\",\n            codes,",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "list_available_stock",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def list_available_stock(material, needs_factory_edge):\n    \"\"\"Available = not reserved, not consumed. Optionally factory-edged.\"\"\"\n    sql = (\"SELECT * FROM stock WHERE material = ? \"\n           \"AND reserved_for IS NULL AND consumed = 0\")\n    params = [material]\n    if needs_factory_edge:\n        sql += \" AND factory_edge = 1\"\n    sql += \" ORDER BY length ASC, code ASC\"\n    with _conn() as c:\n        return [dict(r) for r in c.execute(sql, params).fetchall()]",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "list_stock",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def list_stock(material_filter=None):\n    sql = \"SELECT * FROM stock WHERE consumed = 0\"\n    params = []\n    if material_filter:\n        sql += \" AND material = ?\"\n        params.append(material_filter)\n    sql += \" ORDER BY material, length\"\n    with _conn() as c:\n        return [dict(r) for r in c.execute(sql, params).fetchall()]\ndef create_request(",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "create_request",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def create_request(\n    code, designer, material, length_per_part, needs_factory_edge,\n    quantity, drawing_file_id, drawing_url, allocation,\n):\n    with _conn() as c:\n        c.execute(\n            \"INSERT INTO requests(code, designer, material, length_per_part, \"\n            \"needs_factory_edge, quantity, drawing_file_id, drawing_url) \"\n            \"VALUES (?, ?, ?, ?, ?, ?, ?, ?)\",\n            (code, designer, material, length_per_part,",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "get_request",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def get_request(code):\n    with _conn() as c:\n        r = c.execute(\"SELECT * FROM requests WHERE code = ?\", (code,)).fetchone()\n        return dict(r) if r else None\ndef list_open_requests():\n    with _conn() as c:\n        return [\n            dict(r) for r in c.execute(\n                \"SELECT * FROM requests WHERE status = 'open' ORDER BY created_at\"\n            ).fetchall()",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "list_open_requests",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def list_open_requests():\n    with _conn() as c:\n        return [\n            dict(r) for r in c.execute(\n                \"SELECT * FROM requests WHERE status = 'open' ORDER BY created_at\"\n            ).fetchall()\n        ]\ndef finish_request(code, finished_by, cubby):\n    with _conn() as c:\n        c.execute(",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "finish_request",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def finish_request(code, finished_by, cubby):\n    with _conn() as c:\n        c.execute(\n            \"UPDATE requests SET status='finished', finished_by=?, cubby=?, \"\n            \"finished_at=datetime('now') WHERE code = ?\",\n            (finished_by, cubby, code),\n        )\ndef cancel_request(code):\n    with _conn() as c:\n        c.execute(\"UPDATE requests SET status='cancelled' WHERE code = ?\", (code,))",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "cancel_request",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def cancel_request(code):\n    with _conn() as c:\n        c.execute(\"UPDATE requests SET status='cancelled' WHERE code = ?\", (code,))\n        c.execute(\n            \"UPDATE stock SET reserved_for = NULL \"\n            \"WHERE reserved_for = ?\", (code,),\n        )\n        c.execute(\"DELETE FROM allocations WHERE request_code = ?\", (code,))\ndef release_allocation(code):\n    \"\"\"Used during !edit before re-allocating.\"\"\"",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "release_allocation",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def release_allocation(code):\n    \"\"\"Used during !edit before re-allocating.\"\"\"\n    with _conn() as c:\n        c.execute(\n            \"UPDATE stock SET reserved_for = NULL WHERE reserved_for = ?\", (code,),\n        )\n        c.execute(\"DELETE FROM allocations WHERE request_code = ?\", (code,))\ndef update_request(code, updates, allocation):\n    if not updates and not allocation:\n        return",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "update_request",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def update_request(code, updates, allocation):\n    if not updates and not allocation:\n        return\n    with _conn() as c:\n        if updates:\n            cols = []\n            vals = []\n            for k, v in updates.items():\n                cols.append(f\"{k} = ?\")\n                vals.append(int(v) if isinstance(v, bool) else v)",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "consume_allocation",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def consume_allocation(code):\n    \"\"\"Mark all stock allocated to this request as consumed.\"\"\"\n    with _conn() as c:\n        c.execute(\n            \"UPDATE stock SET consumed = 1, reserved_for = NULL \"\n            \"WHERE reserved_for = ?\", (code,),\n        )\ndef record_request_dm(request_code, user_id, channel, ts):\n    with _conn() as c:\n        c.execute(",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "record_request_dm",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def record_request_dm(request_code, user_id, channel, ts):\n    with _conn() as c:\n        c.execute(\n            \"INSERT OR REPLACE INTO request_dms(request_code, user_id, channel, ts) \"\n            \"VALUES (?, ?, ?, ?)\",\n            (request_code, user_id, channel, ts),\n        )\ndef get_request_dms(request_code):\n    with _conn() as c:\n        return [",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "get_request_dms",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def get_request_dms(request_code):\n    with _conn() as c:\n        return [\n            (r[\"user_id\"], r[\"channel\"], r[\"ts\"])\n            for r in c.execute(\n                \"SELECT user_id, channel, ts FROM request_dms WHERE request_code = ?\",\n                (request_code,),\n            ).fetchall()\n        ]\ndef find_request_by_dm(channel, ts):",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "find_request_by_dm",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def find_request_by_dm(channel, ts):\n    with _conn() as c:\n        r = c.execute(\n            \"SELECT request_code FROM request_dms WHERE channel = ? AND ts = ?\",\n            (channel, ts),\n        ).fetchone()\n        return r[\"request_code\"] if r else None\ndef record_last_add(user_id, codes):\n    with _conn() as c:\n        c.execute(",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "record_last_add",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def record_last_add(user_id, codes):\n    with _conn() as c:\n        c.execute(\n            \"INSERT OR REPLACE INTO last_add(user_id, codes, at) \"\n            \"VALUES (?, ?, datetime('now'))\",\n            (user_id, json.dumps(codes)),\n        )\ndef pop_last_add(user_id):\n    with _conn() as c:\n        r = c.execute(",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "pop_last_add",
+        "kind": 2,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "def pop_last_add(user_id):\n    with _conn() as c:\n        r = c.execute(\n            \"SELECT codes FROM last_add WHERE user_id = ?\", (user_id,)\n        ).fetchone()\n        if r is None:\n            return []\n        c.execute(\"DELETE FROM last_add WHERE user_id = ?\", (user_id,))\n        return json.loads(r[\"codes\"])",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "DB_PATH",
+        "kind": 5,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "DB_PATH = \"robotics_bot.db\"\nSCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS stock (\n    code            TEXT PRIMARY KEY,\n    material        TEXT NOT NULL,\n    length          REAL NOT NULL,\n    factory_edge    INTEGER NOT NULL,\n    added_by        TEXT NOT NULL,\n    added_at        TEXT NOT NULL DEFAULT (datetime('now')),\n    reserved_for    TEXT,          -- request code or NULL",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "SCHEMA",
+        "kind": 5,
+        "importPath": "db",
+        "description": "db",
+        "peekOfCode": "SCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS stock (\n    code            TEXT PRIMARY KEY,\n    material        TEXT NOT NULL,\n    length          REAL NOT NULL,\n    factory_edge    INTEGER NOT NULL,\n    added_by        TEXT NOT NULL,\n    added_at        TEXT NOT NULL DEFAULT (datetime('now')),\n    reserved_for    TEXT,          -- request code or NULL\n    consumed        INTEGER NOT NULL DEFAULT 0",
+        "detail": "db",
+        "documentation": {}
+    },
+    {
+        "label": "allocate_for_request",
+        "kind": 2,
+        "importPath": "inventory",
+        "description": "inventory",
+        "peekOfCode": "def allocate_for_request(material, length_per_part, needs_factory_edge, quantity):\n    if length_per_part <= 0 or quantity <= 0:\n        return [], quantity\n    candidates = db.list_available_stock(material, needs_factory_edge)\n    if needs_factory_edge:\n        candidates.sort(key=lambda s: (s[\"length\"], s[\"code\"]))\n    else:\n        candidates.sort(key=lambda s: (s[\"factory_edge\"], s[\"length\"], s[\"code\"]))\n    allocation = []\n    remaining = quantity",
+        "detail": "inventory",
+        "documentation": {}
+    },
+    {
+        "label": "init_from_config",
+        "kind": 2,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "def init_from_config():\n    \"\"\"Create the table and seed it from config.DESIGNERS / MANUFACTURERS.\n    Idempotent — running it again is a no-op.\"\"\"\n    with _conn() as c:\n        c.executescript(SCHEMA)\n        for u in config.DESIGNERS:\n            c.execute(\n                \"INSERT OR IGNORE INTO roles(user_id, role) VALUES (?, 'designer')\",\n                (u,),\n            )",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "is_designer",
+        "kind": 2,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "def is_designer(user_id):\n    return _has_role(user_id, \"designer\")\ndef is_manufacturer(user_id):\n    return _has_role(user_id, \"manufacturer\")\ndef is_admin(user_id):\n    if user_id in config.ADMINS:\n        return True\n    return _has_role(user_id, \"admin\")\ndef manufacturers():\n    \"\"\"All current manufacturers (for DMing on a new request).\"\"\"",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "is_manufacturer",
+        "kind": 2,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "def is_manufacturer(user_id):\n    return _has_role(user_id, \"manufacturer\")\ndef is_admin(user_id):\n    if user_id in config.ADMINS:\n        return True\n    return _has_role(user_id, \"admin\")\ndef manufacturers():\n    \"\"\"All current manufacturers (for DMing on a new request).\"\"\"\n    with _conn() as c:\n        rows = c.execute(",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "is_admin",
+        "kind": 2,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "def is_admin(user_id):\n    if user_id in config.ADMINS:\n        return True\n    return _has_role(user_id, \"admin\")\ndef manufacturers():\n    \"\"\"All current manufacturers (for DMing on a new request).\"\"\"\n    with _conn() as c:\n        rows = c.execute(\n            \"SELECT user_id FROM roles WHERE role = 'manufacturer'\"\n        ).fetchall()",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "manufacturers",
+        "kind": 2,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "def manufacturers():\n    \"\"\"All current manufacturers (for DMing on a new request).\"\"\"\n    with _conn() as c:\n        rows = c.execute(\n            \"SELECT user_id FROM roles WHERE role = 'manufacturer'\"\n        ).fetchall()\n    return {r[\"user_id\"] for r in rows}\ndef add_role(user_id, role):\n    \"\"\"Add a role. Returns True if newly added, False if already present.\n    Raises ValueError on an unknown role name.\"\"\"",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "add_role",
+        "kind": 2,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "def add_role(user_id, role):\n    \"\"\"Add a role. Returns True if newly added, False if already present.\n    Raises ValueError on an unknown role name.\"\"\"\n    if role not in VALID_ROLES:\n        raise ValueError(\n            f\"unknown role {role!r}. Valid: {', '.join(VALID_ROLES)}.\"\n        )\n    with _conn() as c:\n        existing = c.execute(\n            \"SELECT 1 FROM roles WHERE user_id = ? AND role = ?\",",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "remove_role",
+        "kind": 2,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "def remove_role(user_id, role):\n    \"\"\"Remove a role. Returns True if it was present.\n    Refuses to remove a seed admin (since config.ADMINS overrides anyway).\"\"\"\n    if role not in VALID_ROLES:\n        raise ValueError(\n            f\"unknown role {role!r}. Valid: {', '.join(VALID_ROLES)}.\"\n        )\n    if role == \"admin\" and user_id in config.ADMINS:\n        raise ValueError(\n            \"that user is a seed admin (set in config.py) and can't be \"",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "list_roles",
+        "kind": 2,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "def list_roles():\n    \"\"\"Return {role: {user_ids}}. Seed admins are included in 'admin'.\"\"\"\n    out = {r: set() for r in VALID_ROLES}\n    with _conn() as c:\n        rows = c.execute(\"SELECT user_id, role FROM roles\").fetchall()\n    for r in rows:\n        out[r[\"role\"]].add(r[\"user_id\"])\n    out[\"admin\"] |= set(config.ADMINS)\n    return out",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "VALID_ROLES",
+        "kind": 5,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "VALID_ROLES = (\"designer\", \"manufacturer\", \"admin\")\nSCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS roles (\n    user_id  TEXT NOT NULL,\n    role     TEXT NOT NULL,\n    PRIMARY KEY (user_id, role)\n);\n\"\"\"\n@contextmanager\ndef _conn():",
+        "detail": "roles",
+        "documentation": {}
+    },
+    {
+        "label": "SCHEMA",
+        "kind": 5,
+        "importPath": "roles",
+        "description": "roles",
+        "peekOfCode": "SCHEMA = \"\"\"\nCREATE TABLE IF NOT EXISTS roles (\n    user_id  TEXT NOT NULL,\n    role     TEXT NOT NULL,\n    PRIMARY KEY (user_id, role)\n);\n\"\"\"\n@contextmanager\ndef _conn():\n    conn = sqlite3.connect(db.DB_PATH)",
+        "detail": "roles",
+        "documentation": {}
+    }
+]
