@@ -107,11 +107,4 @@ Allocated stock is **reserved** until the request is finished or cancelled. On f
 - **Designer-only ops**: `!request`, `!edit`, `!cancel` enforce the role; admins can override.
 - **Reaction-as-finish**: a ✅ on a request DM prompts the manufacturer to send `!finish <code> <cubby>` so we capture the cubby.
 - **Already-finished guards**: can’t finish, cancel, or edit a finished request.
-
-## Notes / things you might want to tweak
-
-- **Persistence**: SQLite file (`robotics_bot.db`). Back this up.
-- **QR codes** encode the stock or request code as plain text. Any QR scanner shows the code.
-- **Drawings**: stored as Slack file URLs — survive as long as the file does on Slack. For permanence, swap in S3 or local disk.
-- **CNC area-based requests**: not implemented separately — you can use `length_per_part` as “area per part” if your material is stored as area, but I'd recommend a separate `!request_area` command if this matters. Easy to add following the same pattern as `cmd_request`.
-- **Threading**: manufacturer reply notifications post in-thread to the original DM so finished/cancelled/edit notes don't spam the DM list.
+e DM list.
